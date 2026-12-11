@@ -67,6 +67,7 @@ h2{font-size:var(--h2);line-height:1.04;font-weight:800;letter-spacing:-.032em;t
 .nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:14px clamp(16px,5.5vw,96px) max(14px,env(safe-area-inset-bottom));z-index:20;pointer-events:none}
 .nav>*{pointer-events:auto}
 .dots{display:flex;gap:7px;flex:1}
+.slide[data-off]{display:none!important}
 .swh{display:none}
 .lng{pointer-events:auto;font-size:12px;font-weight:800;letter-spacing:.04em;color:inherit;text-decoration:none;border:1.5px solid currentColor;border-radius:999px;padding:5px 10px;opacity:.85}.lng:hover{opacity:1}
 @media(max-width:760px) and (pointer:coarse){.nav .nb{display:none!important}.swh{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ac);white-space:nowrap}
@@ -734,7 +735,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 </section>
 
 <!-- MONEY -->
-<section class="slide light" data-title="Savings" data-run="money">
+<!-- Slide oculta: quitar data-off para volver a mostrarla -->
+<section class="slide light" data-title="Savings" data-run="money" data-off>
   <div class="top rv"><svg class="qlogo" role="img" aria-label="QIU" viewBox="-10 -10 1049 504" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path fill-rule="evenodd" d="M225.0 404.5L180.0 404.5L179.0 403.4L160.0 400.4L144.0 396.4L129.0 391.3L111.0 383.2L94.0 373.4L77.0 361.3L62.0 348.3L47.7 333.0L34.7 316.0L23.8 298.0L15.6 281.0L8.6 262.0L3.7 243.0L0.7 223.0L-0.3 206.0L0.6 182.0L3.6 162.0L7.8 145.0L13.7 128.0L23.5 107.0L31.7 93.0L43.8 76.0L57.0 61.2L70.0 48.7L84.0 37.7L101.0 26.6L118.0 17.8L138.0 9.7L160.0 3.7L178.0 0.8L194.0 -0.4L215.0 -0.2L234.0 1.8L257.0 6.8L277.0 13.6L294.0 21.5L312.0 31.8L326.0 41.6L339.0 52.5L355.2 69.0L366.3 83.0L377.4 100.0L386.2 117.0L394.3 137.0L400.3 159.0L403.3 177.0L404.5 193.0L404.3 218.0L401.3 241.0L397.2 258.0L390.3 278.0L381.4 297.0L371.3 314.0L360.3 329.0L346.0 344.8L330.0 359.4L314.0 371.1L299.0 380.3L283.0 388.2L267.0 394.4L250.0 399.3L226.0 403.5ZM217.6 358.0L231.0 356.2L247.0 352.4L261.0 347.4L276.0 340.3L289.0 332.4L300.0 324.3L310.4 315.0L322.3 302.0L331.3 290.0L340.1 275.0L346.3 262.0L351.4 248.0L355.3 232.0L357.4 218.0L358.1 200.0L357.3 185.0L354.3 167.0L350.4 153.0L345.4 140.0L337.3 124.0L328.2 110.0L320.3 100.0L309.7 89.0L299.0 79.6L288.0 71.7L276.0 64.6L262.0 57.8L248.0 52.7L232.0 48.8L218.0 46.8L203.0 46.1L187.0 46.7L173.0 48.7L156.0 52.9L140.0 58.8L126.0 65.7L113.0 73.7L100.0 83.8L90.0 93.3L79.6 105.0L69.7 119.0L62.9 131.0L55.7 147.0L51.7 159.0L48.7 172.0L46.6 186.0L46.0 205.0L46.7 218.0L48.7 232.0L52.7 248.0L57.8 262.0L63.9 275.0L72.8 290.0L81.7 302.0L93.0 314.4L104.0 324.2L118.0 334.3L130.0 341.2L143.0 347.3L157.0 352.3L174.0 356.3L190.0 358.3L206.0 358.6Z"/><path fill-rule="evenodd" d="M217.0 483.2L188.0 483.3L185.0 482.4L183.0 481.1L180.6 478.0L179.7 475.0L179.5 471.0L179.5 404.0L179.0 403.4L175.0 402.8L174.5 402.0L174.5 380.0L175.0 379.5L231.0 379.5L231.5 380.0L231.5 402.0L231.0 402.6L226.0 403.5L225.6 404.0L225.4 474.0L224.5 477.0L222.5 480.0L221.0 481.4Z"/><path fill-rule="evenodd" d="M562.0 398.3L537.0 398.5L532.0 398.2L528.0 396.3L526.7 395.0L524.8 391.0L524.5 389.0L524.5 16.0L524.8 13.0L526.7 9.0L530.0 6.5L534.0 5.5L562.0 5.7L565.0 6.8L568.4 10.0L569.4 12.0L570.1 17.0L570.1 387.0L569.4 392.0L568.4 394.0L565.0 397.2Z"/><path fill-rule="evenodd" d="M879.0 404.0L868.0 404.5L854.0 404.2L838.0 402.3L828.0 400.2L817.0 397.2L806.0 393.2L795.0 388.2L784.0 382.3L773.0 375.3L760.0 365.3L751.2 357.0L742.6 348.0L729.7 331.0L723.7 321.0L716.7 307.0L711.7 294.0L707.7 280.0L704.7 263.0L703.6 248.0L703.5 17.0L704.7 12.0L706.9 9.0L710.0 6.5L714.0 5.5L741.0 5.8L745.0 7.8L747.4 10.0L749.4 13.0L750.3 16.0L750.6 248.0L751.8 260.0L753.8 271.0L756.8 282.0L760.8 293.0L767.8 307.0L777.7 321.0L791.0 334.4L800.0 341.2L814.0 349.3L829.0 355.3L841.0 358.3L859.0 360.5L876.0 360.3L892.0 358.3L901.0 356.2L910.0 353.4L925.0 346.4L932.0 342.2L940.0 336.3L949.0 327.9L954.3 322.0L960.2 314.0L968.3 300.0L973.4 288.0L977.4 275.0L980.2 261.0L981.4 250.0L982.0 15.0L983.5 11.0L986.3 8.0L988.0 6.8L993.0 5.5L1017.0 5.6L1021.0 7.0L1024.0 8.8L1027.3 13.0L1028.0 18.0L1027.9 248.0L1027.3 261.0L1025.2 276.0L1022.3 289.0L1018.2 302.0L1013.2 314.0L1009.2 322.0L1003.4 332.0L997.2 341.0L988.2 352.0L981.4 359.0L966.0 372.2L957.0 378.4L947.0 384.4L935.0 390.3L925.0 394.4L905.0 400.3L895.0 402.3Z"/></svg><span class="eyebrow">Savings in euros</span></div>
   <div class="money">
     <div>
@@ -983,7 +985,7 @@ function runTeam(){const cards=$$('#team .tm:not(.ps)');let k=0;
   if(!el.matches(':hover')){sv.classList.add(ex);later(()=>sv.classList.remove(ex),1500)}k++;later(tick,900)};
  later(tick,1800)}
 /* ---------- nav ---------- */
-const slides=$$('.slide'),N=slides.length;let cur=-1;
+const slides=$$('.slide:not([data-off])'),N=slides.length;let cur=-1;
 $('#dots').innerHTML=slides.map((s,i)=>`<button class="dot" aria-label="Go to ${s.dataset.title}"></button>`).join('');
 $$('.dot').forEach((d,i)=>d.onclick=()=>go(i));
 function go(i){if(i<0||i>=N||i===cur)return;const back=i<cur;clearT();
